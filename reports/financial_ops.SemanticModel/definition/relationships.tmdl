@@ -1,0 +1,24 @@
+relationship 92c9d140-0781-4b8a-a463-075a7d06dfac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: earnings_review.filing_date
+	toColumn: LocalDateTable_9d34e64e-9608-4d60-b688-702390a37b29.Date
+
+relationship db7fba14-a3a8-46d9-82ce-90c19a662436
+	joinOnDateBehavior: datePartOnly
+	fromColumn: earnings_review.reviewed_at
+	toColumn: LocalDateTable_6a43fce1-186c-4d23-8ca9-40dbc45484cb.Date
+
+relationship 296734f5-0521-4454-80c1-22d54eb7306e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pipeline_logs.start_time
+	toColumn: LocalDateTable_1f9b2470-d5b3-4162-92fc-6efb690b84ab.Date
+
+relationship 9c8b1b7f-2cbd-4a6b-adc7-e4303ac71198
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pipeline_logs.end_time
+	toColumn: LocalDateTable_785f46c8-bd6b-4802-ac1d-354cde054291.Date
+
+relationship AutoDetected_125eeca7-a35a-4a83-92fb-01ef886c92f1
+	fromColumn: pipeline_logs.ticker
+	toColumn: earnings_review.ticker
+

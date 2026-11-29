@@ -3,6 +3,12 @@
 __pycache__/
 .pytest_cache/
 *.db
+!/demo/financial_ops_demo.db
 .env
 data/
 *.egg-info/
+
+# Local Power BI data and settings
+/reports/financial_ops.pbix
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

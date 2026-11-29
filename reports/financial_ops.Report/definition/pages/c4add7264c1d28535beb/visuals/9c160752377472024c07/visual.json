@@ -1,0 +1,218 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9c160752377472024c07",
+  "position": {
+    "x": 48,
+    "y": 290,
+    "z": 1,
+    "height": 142,
+    "width": 1824,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "earnings_review"
+                    }
+                  },
+                  "Property": "Earnings requiring review"
+                }
+              },
+              "queryRef": "earnings_review.Earnings requiring review",
+              "nativeQueryRef": "Earnings requiring review"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_logs"
+                    }
+                  },
+                  "Property": "On-time completed stages %"
+                }
+              },
+              "queryRef": "pipeline_logs.On-time completed stages %",
+              "nativeQueryRef": "On-time completed stages %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "pipeline_logs"
+                    }
+                  },
+                  "Property": "Failed stages"
+                }
+              },
+              "queryRef": "pipeline_logs.Failed stages",
+              "nativeQueryRef": "Failed stages"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFB444'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B9C9D5'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "fillCustom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#141D27'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "84a83620b61d0ed5254a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "earnings_review"
+              }
+            },
+            "Property": "Earnings requiring review"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8ce771f533d61a4371ae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "pipeline_logs"
+              }
+            },
+            "Property": "On-time completed stages %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e385671e6f3ebeefe2ac",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "pipeline_logs"
+              }
+            },
+            "Property": "Failed stages"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

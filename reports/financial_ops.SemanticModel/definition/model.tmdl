@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["earnings_review","pipeline_logs"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table earnings_review
+ref table DateTableTemplate_4d2766c4-01d6-49dc-ab1b-b4b97c2ae634
+ref table LocalDateTable_9d34e64e-9608-4d60-b688-702390a37b29
+ref table LocalDateTable_6a43fce1-186c-4d23-8ca9-40dbc45484cb
+ref table pipeline_logs
+ref table LocalDateTable_1f9b2470-d5b3-4162-92fc-6efb690b84ab
+ref table LocalDateTable_785f46c8-bd6b-4802-ac1d-354cde054291
+
+ref cultureInfo en-US
+

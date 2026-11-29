@@ -1,0 +1,119 @@
+table pipeline_logs
+	lineageTag: e740a2f6-1713-4ac7-8f8a-83568731303b
+
+	measure 'On-time completed stages %' = ```
+			
+			DIVIDE(
+			    CALCULATE(COUNTROWS(pipeline_logs), pipeline_logs[status] = "Success"),
+			    CALCULATE(COUNTROWS(pipeline_logs), pipeline_logs[status] IN {"Success", "SLA_Breach"})
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8f0d935e-8436-4580-8eed-5bcd0d11aec9
+
+	measure 'Failed stages' =
+			
+			CALCULATE(COUNTROWS(pipeline_logs), pipeline_logs[status] = "Failed")
+		formatString: 0
+		lineageTag: ff494cd1-0053-4470-a037-31b5cd624c75
+
+	column run_id
+		dataType: string
+		lineageTag: 03603057-0204-4809-aecf-fecda73e6e7c
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ticker
+		dataType: string
+		lineageTag: 93b421ee-002d-4688-9f14-87881f42b60c
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage
+		dataType: string
+		lineageTag: 5c3a2532-abf6-4a31-8c64-980ea68876a9
+		summarizeBy: none
+		sourceColumn: stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 696743ca-f86f-4a11-ae2d-8418c05e7c5b
+		summarizeBy: none
+		sourceColumn: start_time
+
+		variation Variation
+			isDefault
+			relationship: 296734f5-0521-4454-80c1-22d54eb7306e
+			defaultHierarchy: LocalDateTable_1f9b2470-d5b3-4162-92fc-6efb690b84ab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 38a8b694-910b-4630-b00c-b383f666c5cd
+		summarizeBy: none
+		sourceColumn: end_time
+
+		variation Variation
+			isDefault
+			relationship: 9c8b1b7f-2cbd-4a6b-adc7-e4303ac71198
+			defaultHierarchy: LocalDateTable_785f46c8-bd6b-4802-ac1d-354cde054291.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_sec
+		dataType: double
+		lineageTag: a6ecdd7d-3399-40e6-989e-0ada82e93fff
+		summarizeBy: sum
+		sourceColumn: duration_sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column records_processed
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ce65636-6bef-4399-9bd3-67218f676f80
+		summarizeBy: sum
+		sourceColumn: records_processed
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 1c2b52aa-8b6b-4e85-ac13-0a28d66a0751
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column error
+		dataType: string
+		lineageTag: 96751df4-5005-4a3c-90e6-3a912a2103d3
+		summarizeBy: none
+		sourceColumn: error
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pipeline_logs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\haanand\financial-data-ops-pipeline\data\power_bi\pipeline_logs.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"run_id", type text}, {"ticker", type text}, {"stage", type text}, {"start_time", type datetime}, {"end_time", type datetime}, {"duration_sec", type number}, {"records_processed", Int64.Type}, {"status", type text}, {"error", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

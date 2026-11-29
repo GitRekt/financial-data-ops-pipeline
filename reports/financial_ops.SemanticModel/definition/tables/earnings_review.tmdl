@@ -1,0 +1,168 @@
+table earnings_review
+	lineageTag: 384f6a1e-21c9-438e-ab73-c28dbbcdea39
+
+	measure 'Earnings requiring review' = CALCULATE(COUNTROWS(earnings_review), earnings_review[current_status] = "Needs_Analyst_Review")
+		formatString: 0
+		lineageTag: 65c71bb5-7960-438d-93a7-2b4b4c2707e3
+
+	column ticker
+		dataType: string
+		lineageTag: de8e4506-133b-449a-85af-f3a3762b5135
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column accession
+		dataType: string
+		lineageTag: daeed9e0-3275-43c6-8c0b-6a14de4c3d8d
+		summarizeBy: none
+		sourceColumn: accession
+
+		annotation SummarizationSetBy = Automatic
+
+	column filing_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1b9c4377-865a-45d7-87ac-f76848464afa
+		summarizeBy: none
+		sourceColumn: filing_date
+
+		variation Variation
+			isDefault
+			relationship: 92c9d140-0781-4b8a-a463-075a7d06dfac
+			defaultHierarchy: LocalDateTable_9d34e64e-9608-4d60-b688-702390a37b29.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fiscal_quarter
+		dataType: string
+		lineageTag: b5e5c9fb-ddac-4b49-80ae-5f4908a3bd40
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column gaap_eps
+		dataType: double
+		lineageTag: bd4f37f2-4a2f-4bf1-a577-8bb5bc9a30da
+		summarizeBy: sum
+		sourceColumn: gaap_eps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column non_gaap_eps
+		dataType: double
+		lineageTag: 383ef015-ee32-48f7-8dae-f5b410031a6f
+		summarizeBy: sum
+		sourceColumn: non_gaap_eps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue_usd_millions
+		dataType: int64
+		formatString: 0
+		lineageTag: 27826e49-4752-4384-b3ef-5e2086683686
+		summarizeBy: sum
+		sourceColumn: revenue_usd_millions
+
+		annotation SummarizationSetBy = Automatic
+
+	column confidence_score
+		dataType: double
+		lineageTag: a3ce49b1-75aa-4e19-a3c6-333afa92b79c
+		summarizeBy: sum
+		sourceColumn: confidence_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column evidence
+		dataType: string
+		lineageTag: a64b0dcd-8b77-4e95-9252-36bb27a769f1
+		summarizeBy: none
+		sourceColumn: evidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_url
+		dataType: string
+		lineageTag: 6d4e0f42-a9b8-4261-9ae9-67814d9824fa
+		summarizeBy: none
+		sourceColumn: source_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_status
+		dataType: string
+		lineageTag: 9b704d8c-a127-43ee-95bb-c0676fe315f5
+		summarizeBy: none
+		sourceColumn: model_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column analyst_decision
+		dataType: string
+		lineageTag: afe9c9e6-902b-49f4-ac33-c424434e72d2
+		summarizeBy: none
+		sourceColumn: analyst_decision
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewer
+		dataType: string
+		lineageTag: f0220a0d-cff3-4815-862f-6d9a840fb876
+		summarizeBy: none
+		sourceColumn: reviewer
+
+		annotation SummarizationSetBy = Automatic
+
+	column analyst_notes
+		dataType: string
+		lineageTag: 5aa3bdbd-ec87-4206-be86-10df7635c195
+		summarizeBy: none
+		sourceColumn: analyst_notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e7f2fcd0-f74c-46f5-a45a-e66d2e6b9c25
+		summarizeBy: none
+		sourceColumn: reviewed_at
+
+		variation Variation
+			isDefault
+			relationship: db7fba14-a3a8-46d9-82ce-90c19a662436
+			defaultHierarchy: LocalDateTable_6a43fce1-186c-4d23-8ca9-40dbc45484cb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_status
+		dataType: string
+		lineageTag: 097a30a3-9876-493b-a9b6-e02263167671
+		summarizeBy: none
+		sourceColumn: current_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition earnings_review = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\haanand\financial-data-ops-pipeline\data\power_bi\earnings_review.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ticker", type text}, {"accession", type text}, {"filing_date", type date}, {"fiscal_quarter", type text}, {"gaap_eps", type number}, {"non_gaap_eps", type number}, {"revenue_usd_millions", Int64.Type}, {"confidence_score", type number}, {"evidence", type text}, {"source_url", type text}, {"model_status", type text}, {"analyst_decision", type text}, {"reviewer", type text}, {"analyst_notes", type text}, {"reviewed_at", type datetime}, {"current_status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
