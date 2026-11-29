@@ -2,6 +2,10 @@
 
 [Live interactive demo](https://financial-data-ops.streamlit.app/) | SEC EDGAR | Python | SQLite | Gemini | Streamlit | Power BI
 
+[![Product demo: ops dashboard, data-quality gates, analyst review and sandbox reset](docs/assets/streamlit_demo.gif)](https://financial-data-ops.streamlit.app/)
+
+[Watch the full-speed 1080p demo (MP4)](docs/assets/streamlit_demo.mp4)
+
 A financial-data pipeline that ingests SEC filings, checks balance-sheet
 quality, extracts earnings figures with Gemini, and supports analyst review.
 The dashboard shows review status and historical pipeline outcomes.
@@ -38,6 +42,8 @@ run `.venv\Scripts\python.exe -m genai_earnings_extractor.build_demo_db`;
 review the resulting database for sensitive notes and logs before publishing.
 
 ## Power BI
+
+[![Power BI demo: ticker slicer, cross-highlighting failed stages, SLA and review KPIs](docs/assets/powerbi_demo.gif)](docs/assets/powerbi_demo.mp4)
 
 The Desktop project is in `reports/financial_ops.pbip`. Export CSV snapshots
 with `.venv\Scripts\python.exe -m genai_earnings_extractor.export_power_bi`,
