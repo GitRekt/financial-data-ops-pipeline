@@ -1,5 +1,6 @@
 """Export a read-only snapshot of pipeline tables for Power BI."""
 
+import argparse
 import csv
 import sqlite3
 from contextlib import closing
@@ -44,14 +45,25 @@ def export_snapshot(conn: sqlite3.Connection, output_dir: Path) -> dict[str, int
         conn.rollback()
 
 
-def main() -> None:
-    db_path = Path(DB_PATH).resolve()
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--db",
+        type=Path,
+        default=Path(DB_PATH),
+        help="SQLite database to export; use demo/financial_ops_demo.db before Publish to web",
+    )
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    args = parser.parse_args(argv)
+
+    db_path = args.db.resolve()
     if not db_path.is_file():
         raise FileNotFoundError(f"Database not found: {db_path}. Run the pipelines first.")
     with closing(sqlite3.connect(db_path)) as conn:
-        counts = export_snapshot(conn, OUTPUT_DIR)
+        counts = export_snapshot(conn, args.output_dir)
+    print(f"Exported from {db_path}")
     for name, count in counts.items():
-        print(f"{OUTPUT_DIR / (name + '.csv')}: {count} rows")
+        print(f"{args.output_dir / (name + '.csv')}: {count} rows")
 
 
 if __name__ == "__main__":
