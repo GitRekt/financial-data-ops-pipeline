@@ -10,7 +10,13 @@ TOLERANCE_USD = 1_000_000
 BALANCE_TAGS = ["Assets", "Liabilities", "StockholdersEquity"]
 DB_PATH = "financial_ops.db"
 TICKERS = ["AAPL", "MSFT", "JPM", "GOOGL", "NVDA", "AMZN", "GS", "BAC", "CSCO"]
-SLA_SECONDS = {"Ingestion": 5, "DQ_Check": 1, "Load": 2}
+SLA_SECONDS = {
+    "Ingestion": 5,
+    "DQ_Check": 1,
+    "Load": 2,
+    "Release_Fetch": 10,
+    "GenAI_Extraction": 30,
+}
 
 
 def get_cik(ticker):

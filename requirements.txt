@@ -1,3 +1,7 @@
 requests
 pandas
 pytest
+google-genai
+pydantic
+python-dotenv
+beautifulsoup4
