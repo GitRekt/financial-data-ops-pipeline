@@ -10,8 +10,8 @@ The dashboard shows review status and historical pipeline outcomes.
 
 The hosted app uses a saved snapshot, not live SEC or Gemini calls. Filter by
 ticker, explore pipeline and quality checks, and try the analyst review form.
-Each browser session gets a separate sandbox; **Reset demo sandbox** restores
-the snapshot. Use fictional names and notes only.
+Go bonkers and explore every feature! Your browser session has its own sandbox,
+and **Reset demo sandbox** restores the snapshot.
 
 ## Run locally
 
