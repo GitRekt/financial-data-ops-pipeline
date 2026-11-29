@@ -80,7 +80,8 @@ with st.sidebar:
     selected_tickers = st.multiselect(
         "Ticker", all_tickers, default=all_tickers, key="ticker_filter"
     )
-    statuses = sorted(df["current_status"].dropna().unique())
+    # Fixed options keep the filter stable when a saved decision changes a filing's status.
+    statuses = sorted(DECISIONS | {"Auto_Approved"} | set(df["current_status"].dropna()))
     selected_statuses = st.multiselect(
         "Current review status", statuses, default=statuses, key="review_status_filter"
     )
