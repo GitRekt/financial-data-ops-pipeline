@@ -22,7 +22,7 @@ identify the person running it and provide a contact email.
 ## Live demo
 
 - **Interactive app:** _add your Streamlit Community Cloud URL here_
-- **Power BI dashboard:** _add your Publish-to-web URL here_
+- **Power BI report:** editable Desktop project at `reports/financial_ops.pbip`
 
 The hosted app reads `demo/financial_ops_demo.db`, a committed snapshot of
 pipeline output from public SEC filings with reviewer names anonymized. It
@@ -30,6 +30,10 @@ does not call SEC or Gemini, so it needs no API key. Each visitor gets a
 private copy of the database: their review decisions persist only for their
 browser session, and **Reset demo sandbox** restores the seed data. When a
 local `financial_ops.db` exists, the app uses it instead.
+
+The app includes an operations dashboard, analyst review queue, pipeline
+operations details, and data-quality exceptions. The Power BI project is
+provided for Desktop; it is not published to the public web.
 
 Refresh the demo snapshot after new pipeline runs:
 
@@ -40,18 +44,6 @@ Refresh the demo snapshot after new pipeline runs:
 To deploy on [Streamlit Community Cloud](https://share.streamlit.io), create an
 app from this repository with the main file path
 `src/genai_earnings_extractor/app.py` and Python 3.12.
-
-Power BI **Publish to web** makes the report and its data visible to anyone
-with the link. Before publishing, load the anonymized demo data instead of
-your local review history:
-
-```cmd
-.venv\Scripts\python.exe -m genai_earnings_extractor.export_power_bi --db demo\financial_ops_demo.db
-```
-
-Then in Power BI Desktop, select **Refresh**, then **Publish** to a workspace.
-In the Power BI service, choose **File > Embed report > Publish to web (public)**.
-Afterwards, run the exporter without `--db` to restore your local snapshot.
 
 ## Power BI snapshots
 

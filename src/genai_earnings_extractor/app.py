@@ -77,14 +77,74 @@ df = pd.DataFrame(records, columns=EXTRACTION_COLUMNS)
 with st.sidebar:
     st.header("Filter")
     all_tickers = sorted(set(df["ticker"].dropna()) | set(logs["ticker"].dropna()))
-    selected_tickers = st.multiselect("Ticker", all_tickers, default=all_tickers)
+    selected_tickers = st.multiselect(
+        "Ticker", all_tickers, default=all_tickers, key="ticker_filter"
+    )
     statuses = sorted(df["current_status"].dropna().unique())
-    selected_statuses = st.multiselect("Current review status", statuses, default=statuses)
+    selected_statuses = st.multiselect(
+        "Current review status", statuses, default=statuses, key="review_status_filter"
+    )
     if demo_mode and st.button("Reset demo sandbox"):
         Path(st.session_state.pop("sandbox_db")).unlink(missing_ok=True)
         st.rerun()
 
-review_tab, ops_tab, dq_tab = st.tabs(["Analyst review", "Pipeline ops", "Data quality"])
+dashboard_tab, review_tab, ops_tab, dq_tab = st.tabs(
+    ["Dashboard", "Analyst review", "Pipeline ops", "Data quality"]
+)
+
+with dashboard_tab:
+    dashboard_logs = logs[logs["ticker"].isin(selected_tickers)]
+    dashboard_extractions = df[df["ticker"].isin(selected_tickers)]
+    counts = dashboard_logs["status"].value_counts()
+    succeeded = int(counts.get("Success", 0))
+    breached = int(counts.get("SLA_Breach", 0))
+    failed = int(counts.get("Failed", 0))
+    on_time_denominator = succeeded + breached
+    companies = set(dashboard_logs["ticker"].dropna()) | set(
+        dashboard_extractions["ticker"].dropna()
+    )
+    reviews_needed = dashboard_extractions[
+        dashboard_extractions["current_status"] == "Needs_Analyst_Review"
+    ]
+
+    with st.container(horizontal=True):
+        st.metric("Companies", len(companies), border=True)
+        st.metric("Earnings extractions", len(dashboard_extractions), border=True)
+        st.metric("Requiring analyst review", len(reviews_needed), border=True)
+        st.metric(
+            "On-time completed stages",
+            f"{succeeded / on_time_denominator:.0%}" if on_time_denominator else "n/a",
+            help="Success / (Success + SLA_Breach). Failed stages are shown separately.",
+            border=True,
+        )
+        st.metric("Failed stage runs", failed, border=True)
+
+    chart_col, review_col = st.columns(2)
+    with chart_col:
+        st.subheader("Stage outcomes by ticker")
+        if not dashboard_logs.empty:
+            outcomes = dashboard_logs.groupby(["ticker", "status"]).size().unstack(fill_value=0)
+            st.bar_chart(
+                outcomes,
+                stack=True,
+                alt="Pipeline stage outcomes by ticker, separated into success, SLA breach, and failure",
+            )
+        else:
+            st.info("No pipeline runs match the selected ticker filter.")
+
+    with review_col:
+        st.subheader("Earnings requiring review")
+        if not reviews_needed.empty:
+            st.dataframe(
+                reviews_needed[
+                    ["ticker", "fiscal_quarter", "model_status", "current_status"]
+                ],
+                width="stretch",
+                hide_index=True,
+                alt="Earnings extractions awaiting analyst review",
+            )
+        else:
+            st.info("No earnings extractions currently require analyst review.")
 
 with ops_tab:
     ops = logs[logs["ticker"].isin(selected_tickers)]
